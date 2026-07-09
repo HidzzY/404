@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · halaman tidak ditemukan</title>
+  <!-- Font & icon (optional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0d15;
+      color: #f0f3fa;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: rgba(18, 22, 33, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 3rem;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8),
+                  0 0 0 1px rgba(255, 255, 255, 0.03);
+      text-align: center;
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    /* angka 404 besar dengan efek glow */
+    .glitch-number {
+      font-size: 8rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #e0e8ff, #8b9aff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(100, 140, 255, 0.3);
+      margin-bottom: 0.25rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch-number::after {
+      content: "404";
+      position: absolute;
+      left: 3px;
+      top: -2px;
+      color: #ff6b9d;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      z-index: -1;
+      opacity: 0.25;
+      transform: rotate(2deg) scale(1.02);
+    }
+
+    .glitch-number::before {
+      content: "404";
+      position: absolute;
+      left: -3px;
+      top: 2px;
+      color: #6bc3ff;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      z-index: -2;
+      opacity: 0.2;
+      transform: rotate(-3deg) scale(0.98);
+    }
+
+    .subhead {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: #d6defa;
+    }
+
+    .desc {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #9aa4c9;
+      max-width: 380px;
+      margin: 0.5rem auto 2rem auto;
+      line-height: 1.6;
+    }
+
+    .search-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .search-box input {
+      flex: 1 1 200px;
+      min-width: 160px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 60px;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #f0f3fa;
+      outline: none;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .search-box input::placeholder {
+      color: #6a72a0;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    .search-box input:focus {
+      border-color: #7b8cff;
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 0 3px rgba(100, 140, 255, 0.15);
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #6d7eff, #4f5fd9);
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 24px -6px rgba(70, 110, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(145deg, #7f8eff, #5a6be0);
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px -8px rgba(70, 110, 255, 0.35);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn i {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 2.2rem;
+      color: #8690c0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.08);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .home-link:hover {
+      color: #bcc6f0;
+      border-bottom-color: #6d7eff;
+    }
+
+    /* sentuhan dekoratif */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #6d7eff, transparent);
+      margin: 1.2rem auto 1.5rem auto;
+      border-radius: 10px;
+      opacity: 0.4;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #535b82;
+      margin-top: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 2rem 1.5rem;
+        border-radius: 2rem;
+      }
+      .glitch-number {
+        font-size: 5.8rem;
+      }
+      .subhead {
+        font-size: 1.2rem;
+      }
+      .search-box input {
+        padding: 0.75rem 1.2rem;
+        min-width: 130px;
+      }
+      .btn {
+        padding: 0.75rem 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- angka 404 dengan efek glitch halus -->
+    <div class="glitch-number">404</div>
+
+    <div class="subhead">halaman hilang ·</div>
+    <div class="desc">
+      sepertinya halaman yang kamu cari sudah pindah, menghilang, atau tidak pernah ada.
+    </div>
+
+    <!-- divider dekoratif -->
+    <div class="divider"></div>
+
+    <!-- kotak pencarian sederhana (tidak fungsional, hanya estetika) -->
+    <div class="search-box">
+      <input type="text" placeholder="cari halaman... (contoh)" aria-label="Cari halaman">
+      <button class="btn" onclick="alert('✨ fitur pencarian hanya demo untuk 404 yang keren.')">
+        <span>cari</span>
+        <span style="font-size:1.1rem;">→</span>
+      </button>
+    </div>
+
+    <!-- tautan balik ke beranda -->
+    <a href="#" class="home-link" onclick="alert('🏠 kembali ke beranda (demo)'); return false;">
+      ← kembali ke beranda
+    </a>
+
+    <!-- pesan kecil -->
+    <div class="small-note">✦ 404 · kustom</div>
+  </div>
+</body>
+</html>
